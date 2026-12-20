@@ -1,0 +1,24 @@
+Source: mark2
+Section: text
+Priority: optional
+Maintainer: Mark2 Maintainers <geckoblu@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ python3,
+ python3-pytest,
+ python3-setuptools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mark2
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-markdown-it,
+ python3-mdit-py-plugins,
+Description: Markdown converter supporting multiple output formats
+ Mark2 converts Markdown documents to HTML, EPUB, PDF, ConTeXt.
+ It includes support for MyST syntax, footnotes, front matter, and custom
+ rendering plugins.

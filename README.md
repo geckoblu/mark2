@@ -44,6 +44,20 @@ pip3 install markdown-it-py mdit-py-plugins
 PDF output also requires the external `context` command from [ConTeXt](https://wiki.contextgarden.net/Introduction/Installation#Installation).
 The repository is run directly from source, so `mark2.sh` sets `PYTHONPATH` automatically.
 
+## Build a Debian package
+
+On Debian or Ubuntu-based systems, install the packaging tools and Python dependencies:
+
+```bash
+sudo apt install debhelper dh-python python3-pytest python3-setuptools python3-markdown-it python3-mdit-py-plugins devscripts
+```
+
+Then run this from the repository root to build an architecture-independent `.deb`:
+
+```bash
+debuild -us -uc -b
+```
+
 ## Usage
 
 ### Basic Usage

@@ -6,7 +6,6 @@ import sys
 from mdit_py_plugins.attrs import attrs_block_plugin
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
-from mdit_py_plugins.subscript import sub_plugin
 
 # TODO: Use the mdit_py_plugins.superscript sup_plugin instead of the mark2 one
 #       as soon as possible.
@@ -31,6 +30,7 @@ from mark2.plugins import (
     headingsid_plugin,
     myst_role_plugin,
     pagebreak_plugin,
+    sub_plugin,
     sup_plugin,
 )
 
@@ -85,10 +85,12 @@ def set_footnote_plugin(md: MarkdownIt, move_to_end: bool = True) -> None:
         md: MarkdownIt parser instance
         move_to_end: Whether to move footnotes to document tail
     """
-    md.use(footnote_plugin, move_to_end=move_to_end)
+    md.use(footnote_plugin)
 
     if move_to_end:
         md.core.ruler.at("footnote_tail", mark2_footnote_plugin.footnote_tail)
+    else:
+        md.core.ruler.disable("footnote_tail")
     # helpers (only used in other rules, no tokens are attached to those)
     md.add_render_rule("footnote_caption", mark2_footnote_plugin.render_footnote_caption)
     md.add_render_rule("footnote_anchor_name", mark2_footnote_plugin.render_footnote_anchor_name)

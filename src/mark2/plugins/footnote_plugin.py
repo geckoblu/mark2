@@ -10,8 +10,6 @@ from markdown_it.rules_core import StateCore
 from markdown_it.utils import EnvType, OptionsDict
 from markdown_it.token import Token
 
-from mdit_py_plugins.footnote.index import _data_from_env
-
 
 def footnote_tail(state: StateCore) -> None:
     """Post-processing step, to move footnote tokens to end of the token stream.
@@ -52,14 +50,15 @@ def footnote_tail(state: StateCore) -> None:
 
     state.tokens = [t for t, f in zip(state.tokens, tok_filter, strict=False) if f]
 
-    footnote_data = _data_from_env(state.env)
-    if not footnote_data["list"]:
+    footnotes = state.env.get("footnotes", {})
+    footnote_list = footnotes.get("list", {})
+    if not footnote_list:
         return
 
     token = Token("footnote_block_open", "", 1)
     state.tokens.append(token)
 
-    for i, foot_note in footnote_data["list"].items():  # pylint: disable=too-many-nested-blocks
+    for i, foot_note in footnote_list.items():  # pylint: disable=too-many-nested-blocks
         token = Token("footnote_open", "", 1)
         token.meta = {"id": i, "label": foot_note.get("label", None)}
         # TODO propagate line positions of original foot note # pylint: disable=fixme

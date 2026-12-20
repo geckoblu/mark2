@@ -10,6 +10,7 @@ from mark2.plugins.container_plugin import container_plugin
 from mark2.plugins.headingsid_plugin import headingsid_plugin
 from mark2.plugins.myst_role_plugin import myst_role_plugin
 from mark2.plugins.pagebreak_plugin import pagebreak_plugin
+from mark2.plugins.sub_plugin import sub_plugin
 from mark2.plugins.sup_plugin import sup_plugin
 
 __all__ = [
@@ -18,5 +19,6 @@ __all__ = [
     "headingsid_plugin",
     "myst_role_plugin",
     "pagebreak_plugin",
+    "sub_plugin",
     "sup_plugin",
 ]

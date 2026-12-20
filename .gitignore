@@ -6,6 +6,17 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.pybuild/
+build/
+*.egg-info/
+
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.debhelper
+debian/mark2/
+debian/mark2.substvars
+debian/tmp/
 
 tests/assets/TEST-CONTEXT.pdf
 tests/assets/TEST-CONTEXT.tex

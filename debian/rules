@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+override_dh_auto_test:
+	PYTHONPATH=src python3 -m pytest -q --deselect='tests/mark2/test_main.py::TestMain::test_main_runs_without_errors[pdf]'

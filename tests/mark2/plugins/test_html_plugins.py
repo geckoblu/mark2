@@ -4,7 +4,6 @@ from markdown_it import MarkdownIt
 
 from mdit_py_plugins.attrs import attrs_block_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
-from mdit_py_plugins.subscript import sub_plugin
 
 from mark2.main import set_footnote_plugin
 from mark2.renderer import RendererHTML
@@ -13,6 +12,7 @@ from mark2.plugins import (
     headingsid_plugin,
     myst_role_plugin,
     pagebreak_plugin,
+    sub_plugin,
     sup_plugin,
 )
 
