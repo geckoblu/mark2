@@ -8,5 +8,6 @@ setup(
     packages=find_packages("src"),
     package_dir={"": "src"},
     python_requires=">=3.10",
+    install_requires=["markdown-it-py", "mdit-py-plugins"],
     entry_points={"console_scripts": ["mark2=mark2.main:main"]},
 )

@@ -27,19 +27,19 @@ class HTMLRenderer(RendererHTML):
             options: Parser instance parameters
             env: Additional data from parsed input
         """
-        html = super().render(tokens, options, env)
-        html = html.replace("\xa0", "&#160;")
+        document = format_document(super().render(tokens, options, env), env)
+        with open_output(env.get("output_filename", "-")) as writer:
+            writer.write(document)
 
-        output_filename = env.get("output_filename", "-")
 
-        stylesheet = env.get("html_stylesheet", DEFAULT_STYLESHEET)
-        frontmatter = env.get("front_matter", {})
-        doctitle = frontmatter.get("title", Path(env.get("output_filename", "-")).stem)
-
-        with open_output(output_filename) as writer:
-            print(HTML_HEADER % {"title": doctitle, "stylesheet": stylesheet}, file=writer)
-            print(html, file=writer)
-            print(HTML_FOOTER, file=writer)
+def format_document(html: str, env: EnvType) -> str:
+    """Wrap rendered HTML in a complete document."""
+    html = html.replace("\xa0", "&#160;")
+    stylesheet = env.get("html_stylesheet", DEFAULT_STYLESHEET)
+    frontmatter = env.get("front_matter", {})
+    doctitle = frontmatter.get("title", Path(env.get("output_filename", "-")).stem)
+    header = HTML_HEADER % {"title": doctitle, "stylesheet": stylesheet}
+    return f"{header}\n{html}\n{HTML_FOOTER}\n"
 
 
 HTML_HEADER = """<!DOCTYPE html>

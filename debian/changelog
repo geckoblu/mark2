@@ -1,5 +1,5 @@
-mark2 (0.1) unstable; urgency=medium
+mark2 (0.1) noble; urgency=medium
 
   * Initial Debian package.
 
- -- Alessio Piccoli <alepic@geckoblu.net>  Sun, 20 Dec 2026 18:25:00 +0100
+ -- Alessio Piccoli <alepic@geckoblu.net>  Tue, 22 Dec 2026 08:47:55 +0100

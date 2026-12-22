@@ -60,6 +60,7 @@ debuild -us -uc -b
 
 ## Usage
 
+
 ### Basic Usage
 
 ```bash
@@ -829,6 +830,22 @@ see the tests [README](./tests/README.md) for detailed examples
 export PYTHONPATH=./src
 python3 src/mark2/main.py input.md
 ```
+
+### Python API
+
+Render Markdown in memory with the same HTML plugins and defaults as the CLI:
+
+```python
+from mark2.api import render_html
+
+document = render_html("# Introduction\n\nHello!")
+print(document.html)
+print(document.headings)  # [(1, "Introduction", "toc_id_1")]
+```
+
+`headings` contains `(level, visible_title, id)` tuples in document order.
+It includes raw HTML headings; those without an ID have an empty ID. The API
+does not read or write files or redirect standard output.
 
 ## References
 
